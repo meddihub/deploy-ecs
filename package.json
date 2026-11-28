@@ -1,0 +1,23 @@
+{
+  "name": "deploy-ecs-action",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild index.js --bundle --platform=node --target=node24 --format=cjs --minify --legal-comments=external --metafile=dist/meta.json --outfile=dist/index.js && node build-licenses.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "node --test *.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ecr": "^3.1179.0",
+    "@aws-sdk/client-ecs": "^3.1179.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
+}

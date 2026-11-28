@@ -1,0 +1,26 @@
+name: Deploy ECS services
+description: Deploy a container image to multiple ECS services in one cluster
+inputs:
+  aws-region:
+    description: AWS region
+    required: false
+  ecs-cluster:
+    description: ECS cluster name
+    required: true
+  ecs-services:
+    description: ECS service names, separated by commas or newlines
+    required: true
+  taskdef-image-tag:
+    description: Image tag to apply to each selected container's current repository
+    required: true
+  taskdef-container:
+    description: Container name to update in each service's current task definition, if not specified the first container will be used
+    required: false
+  deployment-timeout:
+    description: Maximum minutes to wait for each service to stabilize after its update
+    required: false
+    default: '25'
+
+runs:
+  using: node24
+  main: dist/index.js
