@@ -142,16 +142,10 @@ async function preflightTarget(target, client) {
   const described = await client.send(
     new DescribeTaskDefinitionCommand({
       taskDefinition: service.taskDefinition,
-      include: ['TAGS'],
     }),
   );
 
   const definition = renderTaskDefinition(described.taskDefinition, target);
-  if (described.tags) {
-    definition.tags = described.tags.filter(
-      (tag) => !tag.key?.toLowerCase().startsWith('aws:'),
-    );
-  }
 
   const containerName =
     target.container?.trim() || definition.containerDefinitions[0].name;

@@ -203,6 +203,7 @@ test(
     const descriptions = calls.filter(
       (call) => call.operation === 'DescribeTaskDefinition',
     );
+    assert.ok(descriptions.every((call) => !('include' in call.input)));
     assert.deepEqual(
       descriptions.map((call) => call.input.taskDefinition).sort(),
       ['old-one', 'old-two'],
@@ -216,6 +217,7 @@ test(
     const registrations = calls.filter(
       (call) => call.operation === 'RegisterTaskDefinition',
     );
+    assert.ok(registrations.every((call) => !('tags' in call.input)));
     assert.deepEqual(
       registrations
         .map((call) => [

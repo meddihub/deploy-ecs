@@ -4,8 +4,8 @@ Deploy an image tag to multiple Amazon ECS services in a single cluster and
 region. The action reads each service's current task definition and replaces the
 selected container's image tag while retaining its repository. It registers a new
 revision, updates the service, and waits for that revision to become stable.
-Other containers and task definition settings are retained, as are user-managed
-task definition tags. AWS-reserved `aws:` tags cannot be copied to a new revision.
+Other containers and task definition settings are retained. Task definition
+tags are not copied or added during deployment.
 
 Services and containers are preflighted concurrently. If any preflight fails, no
 task definitions are registered and no services are updated. After all checks
@@ -81,10 +81,9 @@ and circuit-breaker configuration, remain in effect.
 | `deployment-timeout` | No       | Positive whole minutes to wait for each service after update; default 25 |
 
 The AWS identity needs `ecs:DescribeServices`, `ecs:DescribeTaskDefinition`,
-`ecs:RegisterTaskDefinition`, `ecs:UpdateService`, and, when registering tagged
-task definitions, `ecs:TagResource`. It also needs `iam:PassRole` for the task
-and execution roles used by the task definitions. Scope permissions to the
-appropriate resources where AWS supports it.
+`ecs:RegisterTaskDefinition`, and `ecs:UpdateService`. It also needs
+`iam:PassRole` for the task and execution roles used by the task definitions.
+Scope permissions to the appropriate resources where AWS supports it.
 
 For a private ECR image, the identity also needs `ecr:DescribeImages` on the
 repository and access to the registry in the image URI.

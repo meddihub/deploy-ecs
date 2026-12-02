@@ -153,9 +153,7 @@ test('registers the image and waits for the requested revision', async () => {
     ],
   );
   assert.equal(calls[1].input.taskDefinition, 'current-arn');
-  assert.deepEqual(calls[1].input.include, ['TAGS']);
   assert.equal(calls[2].input.containerDefinitions[0].image, 'old:release');
-  assert.deepEqual(calls[2].input.tags, [{ key: 'team', value: 'example' }]);
   assert.equal(calls[3].input.cluster, target.cluster);
   assert.equal(calls[3].input.service, target.service);
   assert.equal(calls[3].input.taskDefinition, 'new-arn');
