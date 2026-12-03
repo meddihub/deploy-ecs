@@ -103,6 +103,9 @@ npm test
 
 Use `npm run format` to format project files.
 
+Run `npm ci` before rebuilding to use the exact dependency versions in
+`package-lock.json`; other installed versions can produce a different bundle.
+
 Commit the generated `dist/` files alongside source changes: GitHub executes the
 bundled action without installing dependencies. Tests include a local mock ECS
 endpoint and do not require AWS credentials. CI verifies the bundle is current.
